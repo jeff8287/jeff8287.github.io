@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="이경태가 만들어 쓰고 있는 프로젝트 모음. 각 프로젝트가 바로 열립니다.">
+  <meta name="color-scheme" content="light dark">
+  <title>이경태 · 프로젝트</title>
+  <style>
+    /* Tokens follow the apple-design-skill stylesheet: Apple's semantic names, values chosen by that skill. */
+    :root {
+      color-scheme: light dark;
+      --bg-grouped: #f2f2f7;
+      --bg-cell: #ffffff;
+      --label: #000000;
+      --label-2: rgba(60, 60, 67, 0.73);
+      --separator: rgba(60, 60, 67, 0.29);
+      --accent: #007aff;
+      --accent-text: #0062ce;
+      --glass-bg: rgba(242, 242, 247, 0.72);
+      --radius-md: 14px;
+      --radius-lg: 22px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Segoe UI", Roboto, "Noto Sans KR", "Malgun Gothic", sans-serif;
+      --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-grouped: #000000;
+        --bg-cell: #1c1c1e;
+        --label: #ffffff;
+        --label-2: rgba(235, 235, 245, 0.6);
+        --separator: rgba(84, 84, 88, 0.6);
+        --accent: #0a84ff;
+        --accent-text: #3f9eff;
+        --glass-bg: rgba(0, 0, 0, 0.6);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font: 400 1.0625rem/1.3 var(--font); color: var(--label); background: var(--bg-grouped); }
+    a { color: var(--accent-text); text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: min(100% - 40px, 1024px); margin-inline: auto; }
+
+    .skip-link { position: absolute; left: 12px; top: -64px; z-index: 20; padding: 12px 16px; color: var(--label); background: var(--bg-cell); border-radius: var(--radius-md); }
+    .skip-link:focus { top: 12px; }
+
+    /* Navigation floats above the content as a translucent layer. Cards stay on plain backgrounds. */
+    .nav { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top); background: var(--glass-bg); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); border-bottom: 0.5px solid var(--separator); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 52px; }
+    .nav-name { font-size: 1.0625rem; font-weight: 600; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; margin-right: -12px; font-size: 1.0625rem; }
+
+    header.hero { padding: 48px 0 8px; }
+    h1 { margin: 0; font-size: clamp(2.125rem, 6vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.022em; }
+    .hero p { margin: 12px 0 0; max-width: 34rem; color: var(--label-2); font-size: 1.25rem; line-height: 1.3; }
+
+    section { padding-top: 40px; }
+    h2 { margin: 0 0 16px; font-size: 1.375rem; font-weight: 700; line-height: 1.27; letter-spacing: -0.012em; }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 0; padding: 0; list-style: none; }
+    @media (min-width: 700px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+
+    .card { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-cell); border: 0.5px solid var(--separator); border-radius: var(--radius-lg); transition: transform 0.35s var(--ease-sheet); }
+    .card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 0.5px solid var(--separator); }
+    .card-body { display: flex; flex-direction: column; flex: 1; padding: 16px 20px 8px; }
+    h3 { margin: 0; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+    .card-body p { margin: 6px 0 0; color: var(--label-2); font-size: 0.9375rem; line-height: 1.4; word-break: keep-all; }
+    /* The title link covers the whole card, so the card is one large target. */
+    .card-link { color: var(--label); }
+    .card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+    .card-link:focus-visible { outline: none; }
+    .card-link:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .source-link { position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: auto; padding-right: 16px; font-size: 0.9375rem; }
+    .card-body > p:last-child { padding-bottom: 12px; }
+    @media (hover: hover) { .card:hover { transform: translateY(-3px); } }
+    /* Press feedback starts on pointer-down. */
+    .card:active { transform: scale(0.985); transition-duration: 0.1s; }
+
+    footer { padding: 48px 0 calc(40px + env(safe-area-inset-bottom)); color: var(--label-2); font-size: 0.8125rem; }
+
+    @media (prefers-reduced-motion: reduce) { .card, .card:hover, .card:active { transform: none; transition: none; } }
+    @media (prefers-reduced-transparency: reduce) { .nav { background: var(--bg-grouped); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+    @media (prefers-contrast: more) { :root { --label-2: var(--label); --separator: var(--label); } .nav { background: var(--bg-grouped); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#projects">프로젝트로 건너뛰기</a>
+  <nav class="nav" aria-label="사이트">
+    <div class="wrap">
+      <span class="nav-name">이경태</span>
+      <a href="https://github.com/jeff8287">GitHub</a>
+    </div>
+  </nav>
+  <main id="projects">
+    <div class="wrap">
+      <header class="hero">
+        <h1>만들어 쓰는 것들</h1>
+        <p>카드를 누르면 설치나 로그인 없이 바로 열립니다.</p>
+      </header>
+      <section aria-labelledby="live-heading">
+        <h2 id="live-heading">서비스</h2>
+        <ul class="cards">
+          <li class="card">
+            <img src="assets/sashimi.jpg" alt="수조에 그날 가격이 올라온 생선이 떠 있는 시세판 화면" width="960" height="600" loading="lazy" decoding="async">
+            <div class="card-body">
+              <h3><a class="card-link" href="https://jeff8287.github.io/sashimi-price/">노량진 시세판</a></h3>
+              <p>노량진수산시장 상회 네 곳의 오늘 kg 시세를 품목별로 비교합니다. 매일 아침 갱신됩니다.</p>
+              <a class="source-link" href="https://github.com/jeff8287/sashimi" aria-label="노량진 시세판 소스 코드">소스 코드</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="assets/beer.jpg" alt="맥주 배치가 카드로 나열된 양조 기록 화면" width="960" height="600" loading="lazy" decoding="async">
+            <div class="card-body">
+              <h3><a class="card-link" href="https://jeff8287.github.io/beer/">BCD Project</a></h3>
+              <p>직접 빚은 맥주의 레시피, 양조 과정, 시음 기록을 배치별로 모았습니다.</p>
+              <a class="source-link" href="https://github.com/jeff8287/beer" aria-label="BCD Project 소스 코드">소스 코드</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="assets/geng-bar.jpg" alt="庚 Bar 첫 화면. 손님 메뉴와 관리자 입구가 있다" width="960" height="600" loading="lazy" decoding="async">
+            <div class="card-body">
+              <h3><a class="card-link" href="https://jeff8287.github.io/geng-bar/">庚 Bar</a></h3>
+              <p>홈 칵테일 바 메뉴입니다. 지금 있는 재료로 만들 수 있는 칵테일을 보여 줍니다.</p>
+              <a class="source-link" href="https://github.com/jeff8287/geng-bar" aria-label="庚 Bar 소스 코드">소스 코드</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="assets/bjcp.jpg" alt="한잔공부 첫 수업 안내 화면" width="960" height="600" loading="lazy" decoding="async">
+            <div class="card-body">
+              <h3><a class="card-link" href="https://bjcp-app.vercel.app/">한잔공부</a></h3>
+              <p>BJCP 맥주 스타일 125가지를 하루 10분짜리 코스로 배우는 학습 앱입니다.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="research-heading">
+        <h2 id="research-heading">연구와 도구</h2>
+        <ul class="cards">
+          <li class="card">
+            <img src="assets/hybrid-bench.jpg" alt="보고서 첫 화면과 목차" width="960" height="600" loading="lazy" decoding="async">
+            <div class="card-body">
+              <h3><a class="card-link" href="https://jeff8287.github.io/hybrid-bench-reports/">하이브리드 CPU에서 pandas 빠르게 돌리기</a></h3>
+              <p>Intel Lunar Lake의 P 코어와 E 코어에 pandas 작업을 나누는 방법을 측정한 보고서입니다.</p>
+              <a class="source-link" href="https://github.com/jeff8287/hybrid-bench-reports" aria-label="하이브리드 CPU에서 pandas 빠르게 돌리기 소스 코드">소스 코드</a>
+            </div>
+          </li>
+          <li class="card">
+            <img src="assets/context-flow.jpg" alt="세션이 타일로, 맥락 이동이 선으로 그려진 지도 화면" width="960" height="600" loading="lazy" decoding="async">
+            <div class="card-body">
+              <h3><a class="card-link" href="https://github.com/jeff8287/context-flow#readme">맥락 흐름</a></h3>
+              <p>여러 코딩 에이전트 세션 사이에 맥락이 넘어간 자리를 지도로 그리는 도구입니다. 저장소에서 화면과 설치 방법을 볼 수 있습니다.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">Lee Kyoungtae · <a href="https://github.com/jeff8287">github.com/jeff8287</a></div>
+  </footer>
+</body>
+</html>
